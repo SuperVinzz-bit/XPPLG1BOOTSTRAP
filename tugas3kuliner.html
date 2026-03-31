@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuliner - SMKN TENGARAN</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <style>
+
+        body { 
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; 
+            background: var(--bg-light); 
+            color: var(--dark-navy);
+            line-height: 1.6;
+        }
+
+      
+        .hero {
+            background:
+                linear-gradient(135deg, rgba(80,30,5,0.88), rgba(150,60,10,0.85)),
+                url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1400&q=80') center/cover no-repeat;
+            padding: 80px 0 60px;
+            color: #fff;
+            text-align: center;
+        }
+
+        .hero .badge-jurusan {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            padding: 6px 18px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-weight: 700;
+            font-size: 2.8rem;
+            line-height: 1.2;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 16px auto 0;
+            font-size: 1rem;
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+
+        /* ===== LAYOUT ===== */
+        .page-wrapper {
+            max-width: 1200px;
+            margin: -40px auto 60px;
+            padding: 0 20px;
+        }
+
+        /* ===== MAIN CARD ===== */
+        .main-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 44px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+        }
+
+        .section-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #ea580c;
+            margin-bottom: 10px;
+        }
+
+        .main-card h2 {
+            font-weight: 700;
+            font-size: 1.75rem;
+            color: #0f172a;
+            margin-bottom: 16px;
+        }
+
+        .main-card .desc {
+            color: #64748b;
+            line-height: 1.85;
+            font-size: 0.95rem;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #f1f5f9;
+            margin: 32px 0;
+        }
+
+        /* ===== FEATURE GRID ===== */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .feature-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            transition: box-shadow 0.2s;
+        }
+
+        .feature-item:hover {
+            box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+        }
+
+        .feature-item h6 {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .feature-item p {
+            font-size: 0.82rem;
+            color: #64748b;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* ===== FEATURE ICON ===== */
+        .fi-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .fi-orange { background: #ffedd5; color: #ea580c; }
+        .fi-yellow { background: #fef9c3; color: #ca8a04; }
+        .fi-red    { background: #fee2e2; color: #dc2626; }
+        .fi-green  { background: #dcfce7; color: #16a34a; }
+
+        /* ===== FASILITAS ===== */
+        .fasilitas-title {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: #0f172a;
+            margin-bottom: 16px;
+        }
+
+        .fasilitas-list {
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .fasilitas-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.9rem;
+            color: #374151;
+        }
+
+        .fasilitas-row:last-child {
+            border-bottom: none;
+        }
+
+        .fasilitas-row:hover {
+            background: #f8fafc;
+        }
+
+        /* ===== PILLS ===== */
+        .pill {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 50px;
+        }
+
+        .pill-orange { background: #ffedd5; color: #ea580c; }
+        .pill-green  { background: #dcfce7; color: #16a34a; }
+        .pill-blue   { background: #dbeafe; color: #2563eb; }
+        .pill-yellow { background: #fef9c3; color: #b45309; }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* ===== INFO STATS ===== */
+        .info-stats {
+            background: #fff;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: #0f172a;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+
+        /* ===== STATUS CARD ===== */
+        .status-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+        }
+
+        .status-header {
+            background: #0f172a;
+            color: #fff;
+            text-align: center;
+            padding: 18px;
+            font-weight: 800;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .status-body {
+            padding: 24px;
+        }
+
+        .kuota-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #374151;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar-wrap {
+            background: #e2e8f0;
+            border-radius: 50px;
+            height: 10px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 50px;
+            background: linear-gradient(90deg, #ea580c, #fbbf24);
+        }
+
+        .btn-daftar {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: linear-gradient(135deg, #ea580c, #fbbf24);
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 14px;
+            border-radius: 12px;
+            text-decoration: none;
+            border: none;
+            transition: opacity 0.2s;
+        }
+
+        .btn-daftar:hover {
+            opacity: 0.88;
+            color: #fff;
+        }
+
+        .btn-kembali {
+            display: block;
+            text-align: center;
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            text-decoration: none;
+        }
+
+        .btn-kembali:hover {
+            color: #334155;
+        }
+
+        /* ===== TESTIMONI ===== */
+        .testimoni-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+        }
+
+        .testimoni-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .testimoni-body {
+            padding: 20px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #0f172a;
+            color: #64748b;
+            text-align: center;
+            padding: 28px;
+            font-size: 0.85rem;
+        }
+
+         @media (max-width: 768px) {
+            .hero-jurusan h1 { font-size: 2rem; }
+            .main-card { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="https://png.pngtree.com/png-clipart/20250104/original/pngtree-school-logo-design-template-vector-png-image_9828000.png" alt="Logo" width="40" height="40">
+                <b>SMKN TENGARAN</b>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="tugas3.html#beranda">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tugas3.html#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tugas3.html#visi-misi">Visi Misi</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="dropdownJurusan" role="button" data-bs-toggle="dropdown">Jurusan</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="tugas3pplg.html">PPLG</a></li>
+                            <li><a class="dropdown-item" href="tugas3tjkt.html">TKJT</a></li>
+                            <li><a class="dropdown-item" href="tugas3otomotif.html">OTOMOTIF</a></li>
+                            <li><a class="dropdown-item active" href="tugas3kuliner.html">KULINER</a></li>
+                            <li><a class="dropdown-item" href="tugas3busana.html">BUSANA</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="tugas3.html#datasiswa">Data Siswa</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="container">
+            <h1>Seni Kuliner<br>& Tata Boga</h1>
+            <p>Mencetak tenaga profesional di bidang kuliner, pastry, dan tata boga yang siap bersaing di industri hospitality dan restoran bertaraf nasional maupun internasional.</p>
+        </div>
+    </div>
+
+    <div class="page-wrapper mt-5">
+        <div class="row g-4 align-items-start">
+
+            <div class="col-lg-8">
+                <div class="main-card">
+
+                    <div class="section-label">Tentang Jurusan</div>
+                    <h2>Memasak dengan Passion, Berkarier dengan Prestasi</h2>
+                    <p class="desc">
+                        Program Kuliner & Tata Boga mempelajari seni memasak secara komprehensif, mulai dari teknik
+                        dasar memasak, pengolahan makanan Indonesia dan internasional, pastry & bakery, food styling,
+                        higienitas makanan, hingga manajemen dapur profesional. Siswa dilatih bekerja dalam lingkungan
+                        dapur berstandar industri, sehingga siap bekerja di hotel, restoran, katering, maupun membuka
+                        usaha kuliner sendiri.
+                    </p>
+
+                    <hr class="divider">
+
+                    <div class="section-label">Kompetensi Keahlian</div>
+                    <div class="feature-grid mt-3">
+                        <div class="feature-item">
+                            <div class="fi-icon fi-orange"><i class="bi bi-fire"></i></div>
+                            <div>
+                                <h6>Masakan Indonesia</h6>
+                                <p>Teknik memasak masakan tradisional dan modern Indonesia.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="fi-icon fi-yellow"><i class="bi bi-cup-hot-fill"></i></div>
+                            <div>
+                                <h6>Pastry & Bakery</h6>
+                                <p>Pembuatan roti, kue, dan dekorasi kue profesional.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="fi-icon fi-red"><i class="bi bi-globe-asia-australia"></i></div>
+                            <div>
+                                <h6>Masakan Internasional</h6>
+                                <p>Memasak hidangan kontinental, oriental, dan fusion.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="fi-icon fi-green"><i class="bi bi-shop-window"></i></div>
+                            <div>
+                                <h6>Food Entrepreneur</h6>
+                                <p>Manajemen usaha kuliner dan strategi pemasaran produk.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="divider">
+
+                    <div class="fasilitas-title">🍳 Fasilitas Unggulan</div>
+                    <div class="fasilitas-list">
+                        <div class="fasilitas-row">
+                            <span>Dapur Praktek Berstandar Industri</span>
+                            <span class="pill pill-orange">3 Dapur</span>
+                        </div>
+                        <div class="fasilitas-row">
+                            <span>Peralatan Memasak Profesional</span>
+                            <span class="pill pill-green">Lengkap</span>
+                        </div>
+                        <div class="fasilitas-row">
+                            <span>Unit Produksi Kantin Sekolah</span>
+                            <span class="pill pill-blue">Aktif</span>
+                        </div>
+                        <div class="fasilitas-row">
+                            <span>Sertifikasi Food Handler BNSP</span>
+                            <span class="pill pill-yellow">Voucher Tersedia</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="sidebar">
+                    <div class="status-card">
+                    <div class="status-header">Status Pendaftaran</div>
+                    <div class="status-body">
+                        <div class="kuota-row">
+                            <span>Kuota Terisi</span>
+                            <span>95%</span>
+                        </div>
+
+                        <div class="progress" style="height: 12px; border-radius: 10px; overflow: hidden;">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated bg-warning"
+                                style="width: 95%">
+                            </div>
+                        </div>
+
+                        <a href="#" class="btn-daftar mt-4">Daftar Sekarang</a>
+                        <a href="#" class="d-block text-center mt-3 text-decoration-none text-muted small">← Kembali</a>
+                    </div>
+                </div>
+
+                    <div class="testimoni-card">
+                        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80" alt="Dapur Kuliner">
+                        <div class="testimoni-body">
+                            <p>"Berkat jurusan kuliner, saya sekarang bekerja sebagai chef di hotel bintang lima Jakarta."</p>
+                            <span class="nama">- Sari Wulandari, Alumni 2024</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 SMKN TENGARAN — All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
